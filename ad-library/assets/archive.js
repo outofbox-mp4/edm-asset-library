@@ -46,7 +46,7 @@
       ['google-public','Google Ads 公开广告库','使用公开广告资料开展竞品研究的工具说明。','tools/ad-mcp-tool/public-ad-library.md',['明确公开资料范围','检索广告和素材','记录来源及采集时间']],
       ['microsoft-mcp','Microsoft Ads MCP 接入','Microsoft Advertising API 与 Agent 连接实操。','tools/microsoft-ads-mcp/README.md',['准备授权与配置','建立本机 MCP 连接','区分只读分析与写操作']],
       ['microsoft-public','Microsoft Ads 公开广告库','Microsoft Ads 公开资料的使用说明。','tools/microsoft-ads-mcp/public-ad-library.md',['定位可公开查看的广告','保存证据与时间范围','用于竞品或渠道研究']],
-      ['opendesign','OpenDesign 视频素材工具','用真实录屏制作产品演示；实践案例内可看完整视频和 8 个组件预览。','',['产品流程演示','实践案例：Google AIO Scraper','视频组件：开场、输入、表单、运行、Excel、人物、片尾']]
+      ['opendesign','OpenDesign 视频素材工具','用真实录屏制作产品演示；实践案例内可看 AIO、Google Maps 视频和 8 个组件预览。','',['产品流程演示','实践案例：Google AIO / Google Maps','视频组件：开场、输入、表单、运行、Excel、人物、片尾']]
     ]}
   ];
   const $ = s => document.querySelector(s);
@@ -70,7 +70,7 @@
     const selected = g.items.find(x => x[0] === params.get('id')) || g.items[0];
     if (id === 'tools' && selected[0] === 'opendesign') {
       home.hidden = true; detail.hidden = false;
-      window.ADPreview.render(detail, params.get('view') === 'components' ? 'video-components' : 'showcase');
+      window.ADPreview.render(detail, params.get('view') === 'components' ? 'video-components' : 'showcase', params.get('case'));
       document.querySelectorAll('.sidebar a').forEach(a=>a.classList.toggle('active',a.hash===`#${g.id}`));
       window.scrollTo({top:0,behavior:'instant'});
       return;

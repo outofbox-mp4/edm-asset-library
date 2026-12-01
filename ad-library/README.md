@@ -3,7 +3,8 @@
 浏览入口：`index.html`。桌面页与旧桌面地址会进入同一个广告档案。
 
 - `index.html#tools` → OpenDesign 视频素材工具 → 实践案例。
-- `index.html#tools?id=opendesign&view=case`：案例视频。
+- `index.html#tools?id=opendesign&view=case`：案例视频，可在 AIO 与 Google Maps 之间切换。
+- `index.html#tools?id=opendesign&view=case&case=google-maps`：Google Maps 母版复用案例。
 - `index.html#tools?id=opendesign&view=components`：组件预览，支持搜索与按场景筛选。
 - 旧的 `#showcase` 和 `#video-components` 链接会自动归入该工具，不再作为一级分类。
 - 其他分类保留方法摘要与工作路径。

@@ -16,3 +16,18 @@ window.AD_PREVIEWS = {
     {id:'youtube-outro',title:'总结与订阅片尾',category:'结尾',duration:'10.2 秒',description:'总结本期价值，为下一条内容与订阅留下位置。',replace:'总结文案、品牌标志、下一期主题'}
   ]
 };
+
+// Second scenario: author-reported elapsed time; no performance or speed guarantee.
+window.AD_PREVIEWS.cases = [
+  {...window.AD_PREVIEWS.case, id:'google-aio', learnings:[
+    '真实录屏保留操作事实，镜头与动效帮助观众找到重点。',
+    '将输入、配置、运行和结果沉淀为可复用表达。'
+  ], note:'当前人物为静态示意，旁白和配乐尚未加入。运行等待经过压缩，不能用片长衡量产品运行速度。'},
+  {id:'google-maps',title:'Google Maps：母版复用案例',
+   description:'沿用 Google AIO 母版和口令，把销售找本地商家线索的需求、配置、运行与 Excel 结果做成新场景视频。',
+   video:'media/google-maps-demo.mp4',poster:'media/google-maps-cover.png',duration:'103 秒',
+   learnings:['据作者本次实测，全程不到 30 分钟；不包含首条母版探索成本。',
+     '保留品牌风格、连续转场、运行抽条和人物暂停接管，适配两轮对话、表单与真实结果。',
+     '表格选区、横向浏览与数据抽卡同步调整，证明第二个实际场景可以复用。'],
+   note:'单次制作记录，不承诺所有场景同样快，也不代表转化效果提升。静音、静态人物示意，运行等待已压缩；非空联系方式不等于已验证线索。'}
+];
