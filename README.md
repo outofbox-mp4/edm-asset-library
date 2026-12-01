@@ -11,6 +11,7 @@ The desktop interaction and pixel art are adapted from the [Cats with Jobs Webfl
 ## Contents
 
 - `edm-library/`: asset-site pages, reusable components, standards, and central metadata.
+- `ad-library/`: advertising method summaries, a full product-demo video, and eight searchable motion previews. Editable projects and component source stay in the private advertising repository. See [preview maintenance](ad-library/README.md).
 - `outputs/black-friday-early-bird/`: approved Black Friday Early Bird email HTML and copy files.
 - `outputs/black-friday-main-phase/`: approved Black Friday main-phase email HTML and copy files.
 - `tools/edm-preview-kit/`: brief-to-email workflow, reusable multi-audience preview generator, and portable example.

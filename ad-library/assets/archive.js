@@ -1,5 +1,7 @@
 (() => {
   const groups = [
+    {id:'showcase',name:'案例视频',icon:'▷',intro:'从真实操作到完整产品演示，直接在线播放。',items:[['google-aio-demo','Google AIO Scraper 产品演示','93 秒英文字幕样片，从输入需求到结果讲解。','',['真实产品流程','连续转场与重点放大','静音样片，人物为静态示意']]]},
+    {id:'video-components',name:'视频组件',icon:'▦',intro:'8 段可复用动效的效果预览，按场景选择。',items:window.AD_PREVIEWS.components.map(c=>[c.id,c.title,c.description,'',[c.category,'视频预览']])},
     {id:'schemas',name:'数据口径',icon:'∑',intro:'先统一字段与转化定义，再比较账户表现。',items:[
       ['funnel','漏斗指标与计算口径','从花费、点击、注册、试用到付费和 ROI，定义每一层的指标。','data-schemas/funnel-metrics.md',['Spend → Clicks → Registrations → Trials → Payments → Revenue → ROI','列出 CTR、CPC、各阶段转化率、CPA、AOV 与 ROI 的计算方式','提醒区分过程指标与最终业务目标']],
       ['google-fields','Google Ads 字段速查','整理广告后台常用字段与报告列，便于读取和对齐数据。','data-schemas/google-ads-fields.md',['按字段用途查找数据列','分析前确认转化动作与价值口径','为 Agent 读取报表提供字段参照']]
@@ -65,6 +67,13 @@
   function section(id) {
     const g = groups.find(x => x.id === id);
     if (!g) return showIndex();
+    if (id === 'showcase' || id === 'video-components') {
+      home.hidden = true; detail.hidden = false;
+      window.ADPreview.render(detail, id);
+      document.querySelectorAll('.sidebar a').forEach(a=>a.classList.toggle('active',a.hash===`#${g.id}`));
+      window.scrollTo({top:0,behavior:'instant'});
+      return;
+    }
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
     const selected = g.items.find(x => x[0] === params.get('id')) || g.items[0];
     const entry = a => `<button class="record-item${a===selected?' active':''}" type="button" data-id="${escape(a[0])}" aria-current="${a===selected?'true':'false'}"><b>${escape(a[1])}</b><small>${escape(a[2])}</small></button>`;
@@ -82,7 +91,7 @@
     window.scrollTo({top:0,behavior:'instant'});
   }
   function showIndex() {detail.hidden=true;home.hidden=false;document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));}
-  function route() {const id=location.hash.slice(1).split('?')[0];if(groups.some(g=>g.id===id))section(id);else showIndex();}
+  function route() {document.querySelectorAll('video').forEach(v=>v.pause());const id=location.hash.slice(1).split('?')[0];if(groups.some(g=>g.id===id))section(id);else showIndex();}
   search.addEventListener('input',index);
   window.addEventListener('hashchange',route);
   index();route();
