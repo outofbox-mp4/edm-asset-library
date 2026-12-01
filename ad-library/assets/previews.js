@@ -13,11 +13,12 @@
   }
   function render(root,id) {
     const componentMode=id==='video-components';
-    root.innerHTML=`<a class="detail-back" href="#index">全部档案</a><div class="detail-header"><span class="meta-label">AD / MOTION PREVIEW</span><h1>${componentMode?'视频组件':'案例视频'}</h1><p>${componentMode?'按场景挑选喜欢的表达方式，直接播放看效果。':'从真实操作录屏到完整产品流程演示。'}</p></div><div class="media-content"></div>`;
+    root.innerHTML=`<a class="detail-back" href="#tools">返回工具连接</a><div class="detail-header"><span class="meta-label">工具连接 / 视频素材</span><h1>OpenDesign 视频素材工具</h1><p>让 Agent 将真实产品录屏制作成场景视频，并保留可复用片段。</p></div><section aria-labelledby="practice-title"><h2 id="practice-title" class="practice-title">实践案例</h2><p class="practice-intro">Google AIO Scraper：从完整产品演示到可复用的视频组件。</p><nav class="practice-tabs" aria-label="实践案例内容"><a href="#tools?id=opendesign&view=case" ${!componentMode?'aria-current="page"':''}>案例视频</a><a href="#tools?id=opendesign&view=components" ${componentMode?'aria-current="page"':''}>组件预览</a></nav><div class="media-content"></div></section>`;
     const content=root.querySelector('.media-content');
     if(!componentMode) {
       const c=data.case;
       content.innerHTML=`<article class="case-preview"><div class="media-stage">${player(c.video,c.poster,c.title)}</div><div class="media-tags"><span>${c.duration}</span><span>英文字幕</span><span>静音样片</span></div><h2>${esc(c.title)}</h2><p class="media-description">${esc(c.description)}</p><div class="case-learnings"><h3>这条案例沉淀了什么</h3><ul><li>真实录屏保留操作事实，镜头与动效帮助观众找到重点。</li><li>结果从表格单元格展开，让数据和讲解有清楚的来源关系。</li><li>把输入、配置、运行和结果拆成可复用片段，换场景时沿用表达方式。</li></ul></div><p class="media-note">当前人物为静态示意，旁白和配乐尚未加入。运行等待经过压缩，不能用片长衡量产品运行速度。</p><a class="media-link" href="#video-components">查看这条案例的 8 个组件</a></article>`;
+      content.querySelector('.media-link').href='#tools?id=opendesign&view=components';
       wirePlayers(content);return;
     }
     const categories=['全部',...new Set(data.components.map(c=>c.category))];

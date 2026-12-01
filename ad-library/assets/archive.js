@@ -1,7 +1,5 @@
 (() => {
   const groups = [
-    {id:'showcase',name:'案例视频',icon:'▷',intro:'从真实操作到完整产品演示，直接在线播放。',items:[['google-aio-demo','Google AIO Scraper 产品演示','93 秒英文字幕样片，从输入需求到结果讲解。','',['真实产品流程','连续转场与重点放大','静音样片，人物为静态示意']]]},
-    {id:'video-components',name:'视频组件',icon:'▦',intro:'8 段可复用动效的效果预览，按场景选择。',items:window.AD_PREVIEWS.components.map(c=>[c.id,c.title,c.description,'',[c.category,'视频预览']])},
     {id:'schemas',name:'数据口径',icon:'∑',intro:'先统一字段与转化定义，再比较账户表现。',items:[
       ['funnel','漏斗指标与计算口径','从花费、点击、注册、试用到付费和 ROI，定义每一层的指标。','data-schemas/funnel-metrics.md',['Spend → Clicks → Registrations → Trials → Payments → Revenue → ROI','列出 CTR、CPC、各阶段转化率、CPA、AOV 与 ROI 的计算方式','提醒区分过程指标与最终业务目标']],
       ['google-fields','Google Ads 字段速查','整理广告后台常用字段与报告列，便于读取和对齐数据。','data-schemas/google-ads-fields.md',['按字段用途查找数据列','分析前确认转化动作与价值口径','为 Agent 读取报表提供字段参照']]
@@ -43,11 +41,12 @@
       ['dji-channel','DJI 海外渠道分工案例','从公开 Google Ads 信号观察官方直营与授权零售商的角色。','brand-strategy/smart-hardware/case-studies/dji-google-ads-channel-division.md',['比较不同市场的公开可见广告','分析官方与零售商承接路径','说明公开信号不能代表真实预算或全渠道销量']],
       ['dji-roas','DJI 官网投放回报边界案例','讨论大品牌跨渠道增长不能只用官网 ROAS 衡量。','brand-strategy/smart-hardware/case-studies/dji-google-ads-roas-limitations.md',['区分官网销售与渠道销售','说明单一回报指标的局限','提出更完整的观察框架']]
     ]},
-    {id:'tools',name:'工具连接',icon:'⌁',intro:'连接广告平台或公开广告资料的操作文档。',items:[
+    {id:'tools',name:'工具连接',icon:'⌁',intro:'广告平台、竞品研究与视频素材工具的使用路径。',items:[
       ['google-mcp','Google Ads MCP 接入','为已授权账户提供 Agent 读取和分析的连接说明。','tools/ad-mcp-tool/README.md',['账户 API 与 MCP 的授权边界','本机连接与配置示例','写操作前的审批要求']],
       ['google-public','Google Ads 公开广告库','使用公开广告资料开展竞品研究的工具说明。','tools/ad-mcp-tool/public-ad-library.md',['明确公开资料范围','检索广告和素材','记录来源及采集时间']],
       ['microsoft-mcp','Microsoft Ads MCP 接入','Microsoft Advertising API 与 Agent 连接实操。','tools/microsoft-ads-mcp/README.md',['准备授权与配置','建立本机 MCP 连接','区分只读分析与写操作']],
-      ['microsoft-public','Microsoft Ads 公开广告库','Microsoft Ads 公开资料的使用说明。','tools/microsoft-ads-mcp/public-ad-library.md',['定位可公开查看的广告','保存证据与时间范围','用于竞品或渠道研究']]
+      ['microsoft-public','Microsoft Ads 公开广告库','Microsoft Ads 公开资料的使用说明。','tools/microsoft-ads-mcp/public-ad-library.md',['定位可公开查看的广告','保存证据与时间范围','用于竞品或渠道研究']],
+      ['opendesign','OpenDesign 视频素材工具','用真实录屏制作产品演示；实践案例内可看完整视频和 8 个组件预览。','',['产品流程演示','实践案例：Google AIO Scraper','视频组件：开场、输入、表单、运行、Excel、人物、片尾']]
     ]}
   ];
   const $ = s => document.querySelector(s);
@@ -67,15 +66,15 @@
   function section(id) {
     const g = groups.find(x => x.id === id);
     if (!g) return showIndex();
-    if (id === 'showcase' || id === 'video-components') {
+    const params = new URLSearchParams(location.hash.split('?')[1] || '');
+    const selected = g.items.find(x => x[0] === params.get('id')) || g.items[0];
+    if (id === 'tools' && selected[0] === 'opendesign') {
       home.hidden = true; detail.hidden = false;
-      window.ADPreview.render(detail, id);
+      window.ADPreview.render(detail, params.get('view') === 'components' ? 'video-components' : 'showcase');
       document.querySelectorAll('.sidebar a').forEach(a=>a.classList.toggle('active',a.hash===`#${g.id}`));
       window.scrollTo({top:0,behavior:'instant'});
       return;
     }
-    const params = new URLSearchParams(location.hash.split('?')[1] || '');
-    const selected = g.items.find(x => x[0] === params.get('id')) || g.items[0];
     const entry = a => `<button class="record-item${a===selected?' active':''}" type="button" data-id="${escape(a[0])}" aria-current="${a===selected?'true':'false'}"><b>${escape(a[1])}</b><small>${escape(a[2])}</small></button>`;
     home.hidden = true; detail.hidden = false;
     detail.innerHTML = `<a class="detail-back" href="#index">← 全部档案</a><div class="detail-header"><h1>${escape(g.name)}</h1><p>${escape(g.intro)}</p></div><input class="detail-search" type="search" placeholder="搜索${escape(g.name)}" aria-label="搜索${escape(g.name)}"><p class="record-count">共 ${g.items.length} 项</p><div class="record-layout"><div class="record-list">${g.items.map(entry).join('')}</div><article class="record-detail"></article></div>`;
@@ -91,7 +90,15 @@
     window.scrollTo({top:0,behavior:'instant'});
   }
   function showIndex() {detail.hidden=true;home.hidden=false;document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));}
-  function route() {document.querySelectorAll('video').forEach(v=>v.pause());const id=location.hash.slice(1).split('?')[0];if(groups.some(g=>g.id===id))section(id);else showIndex();}
+  function route() {
+    document.querySelectorAll('video').forEach(v=>v.pause());
+    let id=location.hash.slice(1).split('?')[0];
+    if(id==='showcase'||id==='video-components') {
+      history.replaceState(null,'',`#tools?id=opendesign&view=${id==='video-components'?'components':'case'}`);
+      id='tools';
+    }
+    if(groups.some(g=>g.id===id))section(id);else showIndex();
+  }
   search.addEventListener('input',index);
   window.addEventListener('hashchange',route);
   index();route();

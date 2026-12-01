@@ -9,6 +9,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-si
 @media(max-width:720px){.shell{padding:24px 18px 56px}.layout{display:block;padding-top:30px}.sidebar{position:static;display:flex;flex-wrap:wrap;gap:4px;margin:0 0 30px}.sidebar b{width:100%;margin-bottom:4px}.sidebar a{padding:6px 9px}.top{align-items:flex-start}.back{white-space:nowrap}h1{font-size:26px}.record-layout{grid-template-columns:1fr}.record-list{max-height:205px}}
 
 /* Public video previews share the archive's quiet visual language. */
+.practice-title{font-size:21px;margin:0 0 8px}.practice-intro{font-size:15px;color:var(--muted);margin:0 0 18px}.practice-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px;border-bottom:1px solid var(--line);padding-bottom:14px}.practice-tabs a{padding:9px 15px;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:15px}.practice-tabs a[aria-current="page"]{background:#e6eee7;border-color:#93a895;color:#233d2c}.practice-tabs a:hover{background:#edf3ed}
 .media-stage{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#edf1ed}
 .media-stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#edf1ed}
 .media-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px;color:var(--muted);font-size:14px}
